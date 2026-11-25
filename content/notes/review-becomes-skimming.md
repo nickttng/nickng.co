@@ -5,24 +5,32 @@ title: "Review becomes skimming"
 type: pattern
 stage: seedling
 date: 2026-11-25
-summary: "Your AI Agent Is a 1983 Problem (We Read the Paper. We Shipped Anyway.)"
+summary: "A 1983 paper on automation explains why checking an AI agent's work is harder than it looks."
 ---
-In 1983, a psychologist named Lisanne Bainbridge published five pages called "Ironies of Automation." Her argument fits in a sentence: automate what you can, and people are left with whatever you couldn't, including the emergencies, and they get worse at handling those because the machine has taken away their practice.
+In 1983, a psychologist named Lisanne Bainbridge published five pages called "Ironies of Automation."[^1] Her argument fits in a sentence: automate what you can, and people are left with whatever you couldn't, including the emergencies, and they get worse at handling those because the machine has taken away their practice.
 
 I first read it in early 2025, in a course on designing human-AI systems, when it still felt like history. Now it reads like a product roadmap.
 
-Our case studies were modest: autocomplete, Spotify shuffle, a support chatbot. The course split every system into four stages (noticing, interpreting, deciding, acting) and treated acting as the dangerous one, the stage you automated last, carefully, if at all.
+Our case studies were modest: autocomplete, Spotify shuffle, a support chatbot. Each already acted on its own, but in small ways, with a person close by. The course split every system into four stages (noticing, interpreting, deciding, acting) and treated acting as the dangerous one: the stage you handed over last, in small steps, with someone watching.
 
-Then the industry automated it first.
+Then the industry made unattended action the selling point.
 
-Agents now book, buy, write code and run for hours unattended. What never makes the pricing page is that someone still checks the work, and that someone is you. The labor didn't vanish; it was renamed "review," and review doesn't show up in anyone's productivity numbers. The people who buy the agent count the hours it saves. The hours it costs land on whoever is left checking.
+Agents now book, buy, write code and run for hours on their own. What never makes the pricing page is that someone still checks the work, and that someone is you. The labor didn't vanish; it was renamed "review," and review doesn't show up in anyone's productivity numbers. The people who buy the agent count the hours it saves. The hours it costs land on whoever is left checking.
 
-Review sounds like reading, but at volume it stops being reading. An agent that does an hour of work in a minute hands you an hour of checking, and then it does it again, and again, until the queue outruns your attention. I know what I do when it piles up. I skim.
+This isn't nostalgia for careful human work. In most institutions the old baseline was a backlog, slow and inconsistent, with people timing out in it. What changed is the shape of the human part: less doing, more checking.
 
-Bainbridge called this monitoring, and she was clear that people are bad at it. Her operators failed because almost nothing happened: hours of watching a stable process dulled them, so the alarm, when it finally came, found them unready. Ours fail for the opposite reason. So much happens that skimming becomes the only way to keep up. The road is different, but it ends in the same place. Skimming is how you stop practicing, and once you stop practicing you lose the eye that tells good work from work that only looks plausible. Then the rare bad case arrives, and it lands on the person least ready to catch it.
+Review sounds like reading, but at volume it stops being reading. Output can grow as fast as the compute behind it, while careful review grows only as fast as someone's attention, and attention doesn't scale. I know what I do when it piles up. I skim.
 
-Not every kind of checking decays this way. Code with tests, or a booking that either confirms or fails, can be verified by a machine, and machines don't skim. The trouble is the work only a person can judge: whether it's good, whether it's true, whether it's fair, whether it's what you meant. That is exactly the work that's piling up.
+Bainbridge's operators had the opposite problem. She wrote that even a highly motivated person can't keep effective visual attention on a source "on which very little happens, for more than about half an hour." She also wrote that skills deteriorate when they aren't used, so a formerly experienced operator who has been monitoring an automated process "may now be an inexperienced one."
 
-Bainbridge never said automation would fail. She said the better it worked, the more we'd have to invest in the people left watching it: their training, their practice, their time. We skipped that part.
+The next part is mine, not hers. Today's reviewers face too much rather than too little, and at first that's a problem of attention, not skill. The two can connect. Doing the work teaches where a task resists, which details matter and which shortcuts fail. Reading finished output teaches less of that, and skimming it teaches less still. If checking replaces doing for long enough, the eye that tells good work from plausible work may weaken, just when the rare bad case needs it.
+
+The obvious fix is better tooling: stop showing people the firehose and surface only the exceptions. It's the right fix, and Bainbridge's paper points at its cost. She wrote that an operator expected to take over in abnormal conditions needs to be "more rather than less skilled." A reviewer who sees only exceptions never sees the ordinary cases that teach what normal looks like, and a filter that works most of the time becomes one more system to trust without checking. Good interfaces shrink the queue. They make the practiced eye rarer, not unnecessary.
+
+Automated checks help too, more every year. Tests, validation, rubrics and evals can confirm that work has the properties someone thought to specify. That isn't the same as confirming it's right. Code can pass every test and still do the wrong thing, and a booking can confirm with the wrong dates. What's left is judging whether the work is good, true, fair and what you meant, and whether the checks measure the right things. That remainder is smaller than it used to be, and harder, and it's exactly the work that's piling up.
+
+Bainbridge never argued against automating. Her final irony was that "the most successful automated systems, with rare need for manual intervention," may "need the greatest investment in human operator training." She meant practice as well as instruction: hands-on control for a short period in each shift, or time on a simulator. Applied to agents, that investment is training, practice and time for the people doing the checking. Those of us building, buying and deploying agents took the speed. We skipped that part.
 
 The invoice is arriving now, mostly at addresses that never ordered anything.
+
+[^1]: Lisanne Bainbridge, "Ironies of Automation," _Automatica_ 19, no. 6 (1983): 775–779, [doi:10.1016/0005-1098(83)90046-8](https://doi.org/10.1016/0005-1098(83)90046-8). Quotes here are from the [free text on her site](https://www.complexcognition.co.uk/2021/06/ironies-of-automation.html).
