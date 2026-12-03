@@ -208,6 +208,10 @@ ${tracks.join('\n')}
   });
 }
 
+// Drawn, not typed: U+2192 isn't in the self-hosted font subsets, so a text
+// arrow falls back to a system font and sits at a different height per platform.
+const ARROW = '<svg viewBox="0 0 16 16" width="16" height="16" focusable="false"><path d="M2 8h11.5M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
 export function relationsPage(notes: Note[], edges: Edge[], titles: Map<string, string>): string {
   const connected = new Set(edges.flatMap((e) => [e.from, e.to]));
   const byVerb = new Map<string, Edge[]>();
@@ -224,7 +228,7 @@ export function relationsPage(notes: Note[], edges: Edge[], titles: Map<string, 
     `              <p class="legend-means">${esc(v.means)}.</p>`,
     ...(v.owes ? [`              <p class="legend-owes">Owes · ${esc(v.owes)}</p>`] : []),
     '              <ul class="legend-examples">',
-    ...byVerb.get(v.verb)!.map((e) => `                <li><a href="/exist/${e.from}">${esc(titles.get(e.from)!)}</a><span class="legend-arrow" aria-hidden="true">→</span><span class="sr-only"> ${esc(v.verb)} </span><a href="/exist/${e.to}">${esc(titles.get(e.to)!)}</a></li>`),
+    ...byVerb.get(v.verb)!.map((e) => `                <li><a href="/exist/${e.from}">${esc(titles.get(e.from)!)}</a><span class="legend-arrow" aria-hidden="true">${ARROW}</span><span class="sr-only"> ${esc(v.verb)} </span><a href="/exist/${e.to}">${esc(titles.get(e.to)!)}</a></li>`),
     '              </ul>',
     '            </div>',
     '          </li>',
